@@ -1,5 +1,7 @@
 # Earthquake REST API to PostgreSQL Pipeline
 
+![REST API pipeline overview](images/Rest-API.png)
+
 ## Overview
 
 This project retrieves earthquake data from the [USGS Earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/) and stores the results in both daily CSV file snapshots and a PostgreSQL database.
