@@ -1,0 +1,44 @@
+#In yaml, we make the configuration. 
+#It is indentation-based (unlike JSON/XML), so spaces matter!
+
+#1. Using 2 spaces is a good practice (no tab)
+#2. Lists start with -
+
+
+#I want two services, PostgreSQL and PgAdmin4
+# PostgreSQL as database container
+# PgAdmin4 as web UI to inspect/manage the database
+# Laptop port is 5432, pgAdmin is 8080:80 (laptop port 8080, pgadmin container port 80)
+
+services:
+  postgres:
+    #Settings for PostgreSQL container
+    image: postgres:14 #Use official PostgreSQL image, version 14 (image means ...)
+    container_name: earthquake_postgres
+    restart: on-failure
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - earthquake-postgres-data:/var/lib/postgresql/data
+
+  pgadmin:
+    #Settings for PgAdmin4 container
+    image: dpage/pgadmin4
+    container_name: earthquake_pgadmin
+    restart: on-failure
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      - "8080:80"
+    volumes:
+      - earthquake-pgadmin-data:/var/lib/pgadmin
+
+volumes:
+  #named volumes for persistent storage
+  earthquake-postgres-data:
+  earthquake-pgadmin-data:

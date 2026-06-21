@@ -1,0 +1,82 @@
+# API Background Notes
+
+## What is an API endpoint?
+
+An API endpoint is the URL where a client can request data from an API.
+
+In this project, the endpoint is:
+
+```text
+https://earthquake.usgs.gov/fdsnws/event/1/query
+```
+
+Python connects to the endpoint using the `requests` library.
+
+## Common HTTP Status Codes
+
+| Status Code | Meaning                                                     |
+| ----------- | ----------------------------------------------------------- |
+| 200         | OK / successful request                                     |
+| 400         | Bad request, often caused by incorrect syntax or parameters |
+| 401         | Unauthorized                                                |
+| 500         | Server error                                                |
+
+## Authentication Methods
+
+Some APIs require authentication. The USGS earthquake API used in this project does not require authentication.
+
+Common API authentication methods include:
+
+* API keys
+* Basic authentication
+* IP whitelisting
+* OAuth / OAuth 2.0
+* Client certificates
+* SAML
+* JSON Web Tokens
+
+Authentication is important when API access needs to be restricted.
+
+## Pagination
+
+Pagination is used when APIs return large datasets. Instead of returning all rows at once, the API splits results into smaller chunks.
+
+Common pagination methods:
+
+### Offset-based pagination
+
+Uses parameters such as `offset` and `limit`.
+
+```text
+offset=0&limit=100
+offset=100&limit=100
+```
+
+### Page-based pagination
+
+Uses page numbers.
+
+```text
+page=1
+page=2
+```
+
+### Cursor-based pagination
+
+Uses a cursor to keep track of the current position in the dataset. This is often more reliable for large or changing datasets.
+
+### Hypermedia pagination
+
+The API response includes a `next` URL that points to the next page.
+
+## Common API Extraction Challenges
+
+Common challenges include:
+
+* API rate limits
+* Maximum number of rows per request
+* Missing warnings when limits are reached
+* Nested JSON structures
+* Multiple related API calls
+* API schema changes
+* Breaking changes in external connectors
