@@ -158,7 +158,7 @@ docker compose up -d
 Then run the Python script in your IDE or use PowerShell:
 
 ```bash
-python "REST API earthquake.py"
+python "earthquake_pipeline.py"
 ```
 
 The script writes a daily CSV snapshot and then attempts to load the data into PostgreSQL.
